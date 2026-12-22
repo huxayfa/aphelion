@@ -1,0 +1,9 @@
+[package]
+name = "aphelion-hal"
+description = "Hardware abstraction layer for APHELION: clock, storage, watchdog, resource monitor, sensor and byte-link interfaces with host implementations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }

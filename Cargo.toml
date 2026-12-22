@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/aphelion-core",
+    "crates/aphelion-hal",
+    "crates/aphelion-kernel",
+    "crates/aphelion-telemetry",
+    "crates/aphelion-comms",
+    "crates/aphelion-ground",
+    "crates/aphelion-sim",
+    "crates/aphelion-bench",
+    "crates/aphelion-persistence",
+    "crates/aphelion-fault",
+    "crates/aphelion-command",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+aphelion-core = { path = "crates/aphelion-core" }
+aphelion-hal = { path = "crates/aphelion-hal" }
+aphelion-kernel = { path = "crates/aphelion-kernel" }
+aphelion-telemetry = { path = "crates/aphelion-telemetry" }
+aphelion-comms = { path = "crates/aphelion-comms" }
+aphelion-ground = { path = "crates/aphelion-ground" }
+aphelion-persistence = { path = "crates/aphelion-persistence" }
+aphelion-fault = { path = "crates/aphelion-fault" }
+aphelion-command = { path = "crates/aphelion-command" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

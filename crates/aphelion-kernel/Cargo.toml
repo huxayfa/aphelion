@@ -1,0 +1,9 @@
+[package]
+name = "aphelion-kernel"
+description = "APHELION execution kernel: task model, RMS/EDF/fixed-priority scheduling, deadline tracking, schedulability analysis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }

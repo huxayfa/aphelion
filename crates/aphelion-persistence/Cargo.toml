@@ -1,0 +1,11 @@
+[package]
+name = "aphelion-persistence"
+description = "APHELION persistence: versioned checkpoints with CRC-32 and SHA-256 integrity, atomic replacement, newest-valid recovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }
+aphelion-hal = { workspace = true }
+sha2 = "0.10"

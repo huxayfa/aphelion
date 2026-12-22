@@ -1,0 +1,16 @@
+[package]
+name = "aphelion-bench"
+description = "APHELION reproducible host-level benchmark suite with distribution reporting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aphelion-bench"
+path = "src/main.rs"
+
+[dependencies]
+aphelion-core = { workspace = true }
+aphelion-kernel = { workspace = true }
+aphelion-telemetry = { workspace = true }
+aphelion-comms = { workspace = true }

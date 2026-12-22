@@ -1,0 +1,11 @@
+[package]
+name = "aphelion-fault"
+description = "APHELION fault management: classification, health monitoring, watchdog, recovery policy and audit log"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }
+aphelion-hal = { workspace = true }
+aphelion-persistence = { workspace = true }

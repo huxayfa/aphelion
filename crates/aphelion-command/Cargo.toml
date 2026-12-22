@@ -1,0 +1,12 @@
+[package]
+name = "aphelion-command"
+description = "APHELION command and control: HMAC-SHA256 authentication, RBAC, freshness, replay protection, idempotency, audit log"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }
+aphelion-telemetry = { workspace = true }
+hmac = "0.12"
+sha2 = "0.10"

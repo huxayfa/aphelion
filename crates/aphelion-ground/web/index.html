@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APHELION · Ground Station</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>APHELION</h1>
+        <p>Ground Station · Mission Monitor</p>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="meta-item"><span class="label">Mission time</span><span id="mission-time" class="value mono">--:--:--.---</span></div>
+      <div class="meta-item"><span class="label">Link</span><span id="link-status" class="pill stale">waiting</span></div>
+      <div class="meta-item"><span class="label">API poll</span><span id="updated" class="value mono">--</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article class="card stat">
+        <h3>Packets received</h3>
+        <p id="stat-received" class="stat-value">0</p>
+        <p id="stat-bytes" class="stat-sub">0 bytes</p>
+      </article>
+      <article class="card stat">
+        <h3>Rejected packets</h3>
+        <p id="stat-invalid" class="stat-value">0</p>
+        <p id="stat-frame-errors" class="stat-sub">0 frame CRC errors</p>
+      </article>
+      <article class="card stat">
+        <h3>Duplicates</h3>
+        <p id="stat-duplicates" class="stat-value">0</p>
+        <p class="stat-sub">per-stream sequence tracking</p>
+      </article>
+      <article class="card stat">
+        <h3>Sequence gaps</h3>
+        <p id="stat-gaps" class="stat-value">0</p>
+        <p id="stat-missed" class="stat-sub">0 numbers never received</p>
+      </article>
+      <article class="card stat">
+        <h3>Downlink latency p95</h3>
+        <p id="stat-latency" class="stat-value">—</p>
+        <p id="stat-latency-max" class="stat-sub">max —</p>
+      </article>
+      <article class="card stat">
+        <h3>Onboard queue</h3>
+        <p id="stat-queue" class="stat-value">—</p>
+        <p id="stat-queue-age" class="stat-sub">no housekeeping yet</p>
+      </article>
+      <article class="card stat">
+        <h3>CPU (onboard)</h3>
+        <p id="stat-cpu" class="stat-value">—</p>
+        <p id="stat-uptime" class="stat-sub">uptime —</p>
+      </article>
+      <article class="card stat">
+        <h3>Deadline misses</h3>
+        <p id="stat-misses" class="stat-value">—</p>
+        <p class="stat-sub">reported by housekeeping</p>
+      </article>
+    </section>
+
+    <section class="charts">
+      <figure class="card chart">
+        <figcaption>Telemetry packets received (cumulative)</figcaption>
+        <canvas id="chart-received" height="150"></canvas>
+      </figure>
+      <figure class="card chart">
+        <figcaption>Downlink latency p95 (µs)</figcaption>
+        <canvas id="chart-latency" height="150"></canvas>
+      </figure>
+      <figure class="card chart">
+        <figcaption>Onboard queue depth (via housekeeping telemetry)</figcaption>
+        <canvas id="chart-queue" height="150"></canvas>
+      </figure>
+    </section>
+
+    <section class="panels">
+      <div class="card">
+        <h2>Telemetry streams</h2>
+        <table>
+          <thead><tr><th>Kind</th><th>APID</th><th>Expected</th><th>Gaps</th><th>Missed</th><th>Dup</th><th>Late</th></tr></thead>
+          <tbody id="streams"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Task events</h2>
+        <table>
+          <thead><tr><th>Task</th><th>Events</th><th>Missed</th><th>Mean response</th><th>Max response</th></tr></thead>
+          <tbody id="tasks"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panels">
+      <div class="card">
+        <h2>Housekeeping (last received)</h2>
+        <div id="housekeeping" class="kv"><p class="muted">No housekeeping received yet.</p></div>
+      </div>
+      <div class="card">
+        <h2>Fault events</h2>
+        <ul id="faults" class="log"><li class="muted">No fault events received.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Every value above is derived from telemetry received by the ground station or from ground-side counters.
+    APHELION is a research simulation and is not flight software.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

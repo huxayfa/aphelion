@@ -1,0 +1,8 @@
+[package]
+name = "aphelion-core"
+description = "Core primitives for APHELION: mission time, bounded queues, statistics, deterministic simulation RNG, JSON output"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

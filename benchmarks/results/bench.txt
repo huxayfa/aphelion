@@ -1,0 +1,14 @@
+benchmark                      unit              n        p50        p95        p99        max  note
+----------------------------------------------------------------------------------------------------------------------
+packet_encode                  ns/op            30        623        701        708        708  
+packet_decode                  ns/op            30        180        326        340        340  
+crc32_1kib                     ns/op            30       3506       4069       4196       4196  ~279 MB/s at p50
+queue_push_pop                 ns/pair          30          6          6          6          6  
+sequence_observe               ns/op            30          7          7          8          8  
+frame_encode_64b               ns/op            30        183        189        189        189  
+frame_decode_64b               ns/op            30        168        176        225        225  
+link_send_deliver              ns/msg           30         86        100        107        107  
+kernel_advance_1ms             ns/step          30         30         37         39         39  
+
+Host: linux x86_64 · Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz · release profile recommended
+Percentiles are nearest-rank over per-batch samples; results are host-dependent.

@@ -1,0 +1,29 @@
+{
+  "name": "m1-core-sweep",
+  "description": "Scheduling policy comparison and outage/queue-sizing sweep for the M1 vertical slice.",
+  "duration_ms": 10000,
+  "seeds": [1, 2, 3, 4, 5],
+  "base_args": ["--loss", "0.02", "--duplicate", "0.01", "--corrupt", "0.005", "--delay-ms", "5"],
+  "families": [
+    {
+      "id": "scheduling",
+      "research_question": "How do RMS, EDF and Fixed Priority compare on deadline misses and response time as load and execution-time variability grow?",
+      "hypothesis": "EDF dominates RMS on implicit deadlines; at low utilization all policies have zero misses; with jitter and overload RMS/FP degrade before EDF.",
+      "axes": {
+        "policy": ["rms", "edf", "fp"],
+        "workload": ["normal", "overload"],
+        "jitter": ["0", "30"]
+      },
+      "args": ["--outage", "none", "--queue-cap", "1024", "--drain-per-ms", "64"]
+    },
+    {
+      "id": "outage-queue",
+      "research_question": "How does telemetry queue capacity affect loss and latency across a 4 s link outage?",
+      "hypothesis": "Larger queues reduce rejections and sequence gaps but increase worst-case queue residence; bounded capacity always caps memory.",
+      "axes": {
+        "queue": ["8", "32", "128"]
+      },
+      "args": ["--policy", "rms", "--outage", "3000:7000", "--drain-per-ms", "2", "--loss", "0", "--duplicate", "0", "--corrupt", "0"]
+    }
+  ]
+}

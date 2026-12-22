@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  build-test:
+    name: fmt, clippy, tests, smoke run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Format check
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace
+
+      - name: Simulator smoke run (deterministic)
+        run: cargo run -p aphelion-sim -- --duration-ms 2000 --outage none --quiet --json-out /tmp/smoke.json
+
+      - name: Check smoke output is non-empty JSON
+        run: test -s /tmp/smoke.json && head -c 200 /tmp/smoke.json
+
+      - name: Benchmark quick smoke
+        run: cargo run --release -p aphelion-bench -- --quick
+
+  experiments:
+    name: experiment pipeline (dry analysis)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build simulator
+        run: cargo build --release -p aphelion-sim
+      - name: Run a reduced sweep
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+          m = json.loads(pathlib.Path("experiments/configurations/sweep.json").read_text())
+          m["seeds"] = [1]
+          m["duration_ms"] = 2000
+          for family in m["families"]:
+              axes = family.get("axes", {})
+              for k in axes:
+                  axes[k] = axes[k][:1]
+          pathlib.Path("/tmp/sweep-small.json").write_text(json.dumps(m))
+          EOF
+          python3 experiments/run_experiments.py --config /tmp/sweep-small.json
+          python3 experiments/analysis.py

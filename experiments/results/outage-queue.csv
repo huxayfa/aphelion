@@ -1,0 +1,16 @@
+group,runs,seed_count,utilization_model,queue_rejected,missed_numbers,latency_p99_us,latency_max_us,metric,mean,min,max,n
+capacity 128,5,5,0.440,257.000,257.000,3956000.000,4005000.000
+,,,,queue_rejected,257.000,257,257,5
+,,,,missed_numbers,257.000,257,257,5
+,,,,latency_p99_us,3956000.000,3956000,3956000,5
+,,,,latency_max_us,4005000.000,4005000,4005000,5
+capacity 32,5,5,0.440,353.000,352.000,3965000.000,4005000.000
+,,,,queue_rejected,353.000,353,353,5
+,,,,missed_numbers,352.000,352,352,5
+,,,,latency_p99_us,3965000.000,3965000,3965000,5
+,,,,latency_max_us,4005000.000,4005000,4005000,5
+capacity 8,5,5,0.440,377.000,376.000,3984000.000,4005000.000
+,,,,queue_rejected,377.000,377,377,5
+,,,,missed_numbers,376.000,376,376,5
+,,,,latency_p99_us,3984000.000,3984000,3984000,5
+,,,,latency_max_us,4005000.000,4005000,4005000,5

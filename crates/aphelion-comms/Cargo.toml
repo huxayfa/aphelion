@@ -1,0 +1,10 @@
+[package]
+name = "aphelion-comms"
+description = "APHELION communication model: framed messages, streaming resynchronising decoder, seeded unreliable link"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }
+aphelion-telemetry = { workspace = true }

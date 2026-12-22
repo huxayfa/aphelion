@@ -1,0 +1,9 @@
+[package]
+name = "aphelion-telemetry"
+description = "APHELION telemetry: versioned CRC-protected packet format, typed payloads, stream sequence tracking"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }

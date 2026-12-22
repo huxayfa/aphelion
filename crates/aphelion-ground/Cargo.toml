@@ -1,0 +1,11 @@
+[package]
+name = "aphelion-ground"
+description = "APHELION ground segment: telemetry receiver aggregation, JSON metrics API and dashboard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aphelion-core = { workspace = true }
+aphelion-comms = { workspace = true }
+aphelion-telemetry = { workspace = true }
